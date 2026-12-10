@@ -44,7 +44,7 @@ INK = "#111111"
 INK_SOFT = "#3a3a3c"
 MUTED = "#6e6e73"
 RULE = "#dcdcd7"
-TECH = "#2f55ff"     # Blue (Build / LazyCTO)
+TECH = "#2f55ff"     # Blue (Build / AutoSpace Labs)
 STUDIO = "#ef3b2d"   # Coral / Red (Agentic / GitDecode)
 LEARN = "#ffc81a"    # Yellow (AgenticPilot)
 W = 880              # full card width, GitHub's README column at 100%
@@ -259,7 +259,7 @@ def tile(name, label, color, on, num, word, blurb, delay, pos):
 # ---- 3 · repo cards -----------------------------------------------------------
 REPO_W, REPO_H = 880 / 3 - 8, 176
 REPOS = [
-    ("LazyCTO", "Autonomous RAG Agents Application Lifecycle Platform. Built, evaluated, and deployed in minutes.", "Python", TECH),
+    ("AutoSpace Labs", "Autonomous RAG Agents Application Lifecycle Platform. Built, evaluated, and deployed in minutes.", "Python", TECH),
     ("GitDecode", "Vectorless RAG codebase intelligence with AST traversal & LangGraph multi-agent workflows.", "Python", STUDIO),
     ("AgenticPilot", "Agent-driven automation platform to plan, execute, and orchestrate intelligent workflows.", "TypeScript", LEARN),
 ]
@@ -268,6 +268,7 @@ REPOS = [
 def repo_card(i, name, desc, lang, color, stars):
     delay = 4.6 + i * 0.12
     meta = f"{lang}  ·  ★ {stars}" if stars else f"{lang}  ·  live"
+    slug = name.replace(" ", "-")
     body = f"""
 <rect width="{REPO_W}" height="{REPO_H}" rx="14" fill="{PAPER}"/>
 <g class="r" {d(delay)}>
@@ -277,7 +278,7 @@ def repo_card(i, name, desc, lang, color, stars):
   <text x="24" y="{REPO_H - 24}" font-family="{MONO}" font-size="12" fill="{MUTED}">{escape(meta)}</text>
 </g>
 """
-    write(f"repo-{name}.svg", svg(REPO_W, REPO_H, body, ["sans", "sans-b", "mono"], f"{name}: {desc}",
+    write(f"repo-{slug}.svg", svg(REPO_W, REPO_H, body, ["sans", "sans-b", "mono"], f"{name}: {desc}",
                                   left=4 * i, right=8 - 4 * i))
 
 
@@ -346,17 +347,19 @@ def heatmap(data):
 
 def repo_stars():
     stars = {}
-    try:
-        import urllib.request
-        for name, *_ in REPOS:
-            url = f"https://api.github.com/repos/{USERNAME}/{name}"
+    import urllib.parse
+    import urllib.request
+    for name, *_ in REPOS:
+        try:
+            slug = urllib.parse.quote(name.replace(" ", "-"))
+            url = f"https://api.github.com/repos/{USERNAME}/{slug}"
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=10) as r:
                 if r.status == 200:
                     data = json.loads(r.read().decode("utf-8"))
                     stars[name] = data.get("stargazers_count", 0)
-    except Exception as e:
-        print(f"stars unavailable: {e}")
+        except Exception as e:
+            print(f"stars unavailable for {name}: {e}")
     return stars
 
 
@@ -364,7 +367,7 @@ if __name__ == "__main__":
     data = json.load(open(DATA, encoding="utf-8"))
     hero()
     tile("build", "BUILD", TECH, "#ffffff", "3", "platforms",
-         "LazyCTO, GitDecode, and AgenticPilot. Full-stack & autonomous AI.", 3.1, 0)
+         "AutoSpace Labs, GitDecode, and AgenticPilot. Full-stack & autonomous AI.", 3.1, 0)
     tile("brand", "AGENTIC", STUDIO, "#ffffff", "100%", "autonomous",
          "AST Vectorless RAG, LangGraph multi-agent orchestration, and Deep Learning.", 3.35, 1)
     stars = repo_stars()

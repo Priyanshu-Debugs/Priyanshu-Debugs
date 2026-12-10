@@ -7,7 +7,7 @@
 <img src="./cards/heatmap.svg" width="100%" alt="Priyanshu's contribution graph, in blue, refreshed daily" /><br>
 <a href="https://www.priyaanshu.me"><img src="./cards/build.svg" width="50%" alt="BUILD: 3 platforms" /></a><a href="https://gitdecode.app"><img src="./cards/brand.svg" width="50%" alt="AGENTIC: 100% autonomous" /></a><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./cards/title-coding-dark.svg" /><img src="./cards/title-coding-light.svg" width="100%" alt="What I'm coding" /></picture><br>
-<a href="https://lazycto.is-smart.workers.dev"><img src="./cards/repo-LazyCTO.svg" width="33.333%" alt="LazyCTO" /></a><a href="https://github.com/Priyanshu-Debugs/GitDecode"><img src="./cards/repo-GitDecode.svg" width="33.333%" alt="GitDecode" /></a><a href="https://github.com/Priyanshu-Debugs/AgenticPilot"><img src="./cards/repo-AgenticPilot.svg" width="33.333%" alt="AgenticPilot" /></a>
+<a href="https://autospace.spacelabs.workers.dev"><img src="./cards/repo-AutoSpace-Labs.svg" width="33.333%" alt="AutoSpace Labs" /></a><a href="https://github.com/Priyanshu-Debugs/GitDecode"><img src="./cards/repo-GitDecode.svg" width="33.333%" alt="GitDecode" /></a><a href="https://github.com/Priyanshu-Debugs/AgenticPilot"><img src="./cards/repo-AgenticPilot.svg" width="33.333%" alt="AgenticPilot" /></a>
 </div>
 
 <p align="center">
